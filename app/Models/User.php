@@ -24,6 +24,11 @@ class User extends Authenticatable implements CanResetPasswordContract
     public $incrementing = false;
     protected $keyType = 'string';
 
+    // قيم افتراضية للحقل (إذا لم يزوّد المستخدم هاتفاً)
+    protected $attributes = [
+        'phone' => '0590000000',
+    ];
+
     // السماح بإدخال الحقول المطلوبة
     protected $fillable = [
         'id',

@@ -20,7 +20,7 @@ class UpdateProfileRequest extends FormRequest
             'full_name'   => ['required', 'string', 'max:255'],
             'username'    => ['required', 'string', 'max:255', Rule::unique('Users', 'username')->ignore($userId)],
             'email'       => ['required', 'email', 'max:255', Rule::unique('Users', 'email')->ignore($userId)],
-            'phone'       => ['required', 'string', 'max:20', Rule::unique('Users', 'phone')->ignore($userId)],
+            'phone'       => ['nullable', 'string', 'max:20'],
             'governorate' => ['required', Rule::in(['north', 'gaza', 'middle', 'khanyonis', 'rafah'])],
             'district'    => ['required', 'string', 'max:255'],
             'password'    => ['nullable', 'string', 'min:8'],
